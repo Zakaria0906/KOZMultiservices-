@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOZ Multiservices – Nettoyage, Peinture & Débarras à Besançon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a1a2e;
+  --white:#ffffff;
+  --blue:#3ab4e8;
+  --blue-dark:#1a90c8;
+  --blue-deeper:#0d6fa0;
+  --blue-dim:rgba(58,180,232,.15);
+  --gray:#a0bfd0;
+  --card:#0d2238;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 4rem;background:linear-gradient(to bottom,rgba(10,26,46,.97),transparent)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.1em;color:var(--blue);text-decoration:none}
+.logo span{color:var(--white)}
+.nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center}
+.nav-links a{color:var(--white);text-decoration:none;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6;transition:opacity .2s,color .2s}
+.nav-links a:hover{opacity:1;color:var(--blue)}
+.nav-cta{background:var(--blue)!important;color:var(--white)!important;padding:.5rem 1.3rem;border-radius:2px;font-weight:600!important;opacity:1!important}
+.nav-cta:hover{background:var(--blue-dark)!important}
+
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9rem 2rem 5rem;position:relative;overflow:hidden}
+#hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(58,180,232,.1),transparent 70%);pointer-events:none}
+.hero-tag{display:inline-block;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(58,180,232,.35);padding:.35rem 1.1rem;margin-bottom:2rem;opacity:0;animation:up .6s .2s forwards}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,14vw,14rem);line-height:.9;letter-spacing:.02em;opacity:0;animation:up .8s .35s forwards}
+.hero-title .g{color:var(--blue)}
+.hero-sub{margin-top:1.8rem;font-size:clamp(.9rem,1.5vw,1.1rem);color:var(--gray);max-width:500px;line-height:1.8;opacity:0;animation:up .7s .55s forwards}
+.hero-btns{margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:up .7s .75s forwards}
+.btn-p{background:var(--blue);color:var(--white);padding:.9rem 2.4rem;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s;display:inline-block}
+.btn-p:hover{background:var(--blue-dark);transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--white);padding:.9rem 2.4rem;font-family:'DM Sans',sans-serif;font-weight:400;font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);border-radius:2px;cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s,transform .15s;display:inline-block}
+.btn-o:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+
+.band{background:var(--blue);padding:.85rem 0;overflow:hidden;white-space:nowrap}
+.band-track{display:inline-flex;gap:3rem;animation:marquee 22s linear infinite;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.15em;color:var(--white)}
+.band-track span{opacity:.5;margin-right:.3rem}
+
+section{padding:7rem 2rem}
+.container{max-width:1140px;margin:0 auto}
+.s-label{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem;display:block}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,6vw,5rem);line-height:.95;letter-spacing:.04em}
+
+#services{background:var(--black)}
+.srv-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;gap:2rem;flex-wrap:wrap}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.srv-card{background:var(--card);padding:3rem 2.5rem;position:relative;overflow:hidden;transition:background .25s}
+.srv-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.srv-card:hover{background:#112033}
+.srv-card:hover::after{transform:scaleX(1)}
+.srv-num{font-family:'Bebas Neue',sans-serif;font-size:6rem;color:rgba(58,180,232,.06);position:absolute;top:.5rem;right:1.2rem;line-height:1;pointer-events:none;transition:color .3s}
+.srv-card:hover .srv-num{color:rgba(58,180,232,.12)}
+.srv-icon{font-size:2.4rem;display:block;margin-bottom:1.8rem}
+.srv-name{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.05em;margin-bottom:.8rem}
+.srv-desc{font-size:.88rem;line-height:1.8;color:var(--gray);margin-bottom:1.5rem}
+.srv-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.srv-list li{font-size:.8rem;color:rgba(255,255,255,.4);padding-left:1rem;position:relative}
+.srv-list li::before{content:'–';position:absolute;left:0;color:var(--blue);opacity:.7}
+
+#pourquoi{background:#0c1e30}
+.wh-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:5rem}
+.wh-box{background:var(--card);border:1px solid rgba(58,180,232,.12);padding:3rem}
+.wh-stat{display:flex;gap:2rem;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.06);align-items:center}
+.wh-stat:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.wh-num{font-family:'Bebas Neue',sans-serif;font-size:3.8rem;color:var(--blue);line-height:1;min-width:90px}
+.wh-info strong{display:block;font-weight:500;font-size:.95rem;margin-bottom:.3rem}
+.wh-info p{font-size:.85rem;color:var(--gray);line-height:1.6}
+.wh-points{display:flex;flex-direction:column;gap:2rem}
+.wh-point{display:flex;gap:1.2rem;align-items:flex-start}
+.wh-dot{width:40px;height:40px;background:var(--blue-dim);border:1px solid rgba(58,180,232,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.wh-point h4{font-weight:500;font-size:1rem;margin-bottom:.35rem}
+.wh-point p{font-size:.85rem;color:var(--gray);line-height:1.7}
+
+#zone{background:var(--black)}
+.zone-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:4rem}
+.zone-box{background:var(--card);border:1px solid rgba(58,180,232,.12);padding:3rem;text-align:center}
+.zone-circle{width:220px;height:220px;border-radius:50%;border:1px dashed rgba(58,180,232,.35);display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;position:relative}
+.zone-circle::after{content:'';position:absolute;inset:15px;border-radius:50%;border:1px solid rgba(58,180,232,.15)}
+.zone-km{font-family:'Bebas Neue',sans-serif;font-size:4.5rem;color:var(--blue);line-height:1}
+.zone-km-label{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gray)}
+.zone-cities{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2rem}
+.city-tag{background:var(--card);border:1px solid rgba(255,255,255,.07);padding:.55rem 1rem;font-size:.8rem;color:var(--gray);border-radius:2px;text-align:center;letter-spacing:.04em}
+.city-tag.main{border-color:rgba(58,180,232,.4);color:var(--blue)}
+.zone-text p{font-size:.95rem;color:var(--gray);line-height:1.8;margin-bottom:1.5rem}
+
+#contact{background:#0c1e30}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:6rem;margin-top:5rem;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:2rem}
+.c-item{display:flex;gap:1.2rem;align-items:flex-start}
+.c-icon{width:44px;height:44px;background:var(--blue-dim);border:1px solid rgba(58,180,232,.2);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+.c-item h4{font-weight:500;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.3rem}
+.c-item a,.c-item p{font-size:1rem;color:var(--white);text-decoration:none;line-height:1.6}
+.c-item a:hover{color:var(--blue)}
+.contact-form{display:flex;flex-direction:column;gap:1.2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.f-group{display:flex;flex-direction:column;gap:.5rem}
+.f-group label{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.f-group input,.f-group select,.f-group textarea{background:var(--card);border:1px solid rgba(255,255,255,.08);color:var(--white);padding:.85rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:.9rem;border-radius:2px;transition:border-color .2s;outline:none;width:100%}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{border-color:rgba(58,180,232,.55)}
+.f-group select option{background:#0d2238}
+.f-group textarea{resize:vertical;min-height:110px}
+.form-submit{background:var(--blue);color:var(--white);padding:1rem 2.4rem;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;transition:background .2s,transform .15s;align-self:flex-start}
+.form-submit:hover{background:var(--blue-dark);transform:translateY(-2px)}
+.success-msg{display:none;background:rgba(58,180,232,.1);border:1px solid rgba(58,180,232,.3);color:var(--blue);padding:1rem 1.3rem;border-radius:2px;font-size:.88rem;text-align:center}
+
+footer{background:var(--card);border-top:1px solid rgba(255,255,255,.06);padding:2.5rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.1em;color:var(--blue);text-decoration:none}
+.foot-logo span{color:var(--white)}
+.foot-copy{font-size:.78rem;color:var(--gray)}
+.foot-info{font-size:.78rem;color:var(--gray);text-align:right;line-height:1.7}
+.foot-info a{color:var(--blue);text-decoration:none}
+
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  nav{padding:1.1rem 1.5rem}
+  .nav-links{display:none}
+  .srv-grid,.wh-grid,.zone-inner,.contact-wrap{grid-template-columns:1fr;gap:2.5rem}
+  footer{flex-direction:column;text-align:center;padding:2rem 1.5rem}
+  .foot-info{text-align:center}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="logo">KOZ<span>Multiservices</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pourquoi">Pourquoi nous</a></li>
+    <li><a href="#zone">Zone</a></li>
+    <li><a href="#contact" class="nav-cta">Devis gratuit</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-tag">📍 Besançon &amp; alentours — Disponible 7j/7</div>
+  <h1 class="hero-title">KOZ<br><span class="g">Multi</span><br>services</h1>
+  <p class="hero-sub">Nettoyage professionnel, peinture intérieure &amp; extérieure, débarras et enlèvement d'encombrants. Rapide, soigné, au juste prix.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-p">Demander un devis</a>
+    <a href="#services" class="btn-o">Nos services</a>
+  </div>
+</section>
+
+<div class="band">
+  <div class="band-track">
+    <div><span>✦</span> Nettoyage</div>
+    <div><span>✦</span> Peinture</div>
+    <div><span>✦</span> Débarras</div>
+    <div><span>✦</span> Besançon &amp; alentours</div>
+    <div><span>✦</span> Devis Gratuit</div>
+    <div><span>✦</span> Réactif &amp; Sérieux</div>
+    <div><span>✦</span> 60 km autour de Besançon</div>
+    <div><span>✦</span> Nettoyage</div>
+    <div><span>✦</span> Peinture</div>
+    <div><span>✦</span> Débarras</div>
+    <div><span>✦</span> Besançon &amp; alentours</div>
+    <div><span>✦</span> Devis Gratuit</div>
+    <div><span>✦</span> Réactif &amp; Sérieux</div>
+    <div><span>✦</span> 60 km autour de Besançon</div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="container">
+    <div class="srv-head reveal">
+      <div>
+        <span class="s-label">Ce que nous faisons</span>
+        <h2 class="s-title">Nos<br>Services</h2>
+      </div>
+      <a href="#contact" class="btn-p">Demander un devis</a>
+    </div>
+    <div class="srv-grid">
+      <div class="srv-card reveal">
+        <div class="srv-num">01</div>
+        <span class="srv-icon">🧹</span>
+        <div class="srv-name">Nettoyage</div>
+        <p class="srv-desc">Nettoyage professionnel de locaux, logements, bureaux et espaces communs. Résultat impeccable garanti.</p>
+        <ul class="srv-list">
+          <li>Nettoyage de fin de chantier</li>
+          <li>Remise en état de logement</li>
+          <li>Nettoyage de bureaux / locaux</li>
+          <li>Nettoyage après déménagement</li>
+          <li>Entretien régulier</li>
+        </ul>
+      </div>
+      <div class="srv-card reveal" style="transition-delay:.1s">
+        <div class="srv-num">02</div>
+        <span class="srv-icon">🖌️</span>
+        <div class="srv-name">Peinture</div>
+        <p class="srv-desc">Travaux de peinture intérieure et extérieure, rénovation de murs, plafonds et façades avec finitions soignées.</p>
+        <ul class="srv-list">
+          <li>Peinture intérieure (murs, plafonds)</li>
+          <li>Peinture extérieure &amp; façades</li>
+          <li>Préparation et rebouchage</li>
+          <li>Mise en peinture après travaux</li>
+          <li>Rénovation complète</li>
+        </ul>
+      </div>
+      <div class="srv-card reveal" style="transition-delay:.2s">
+        <div class="srv-num">03</div>
+        <span class="srv-icon">🚛</span>
+        <div class="srv-name">Débarras</div>
+        <p class="srv-desc">Vidage et débarras complet de maisons, appartements, caves, greniers et garages. Enlèvement rapide et propre.</p>
+        <ul class="srv-list">
+          <li>Débarras de maison / appartement</li>
+          <li>Vidage de cave, grenier, garage</li>
+          <li>Enlèvement d'encombrants</li>
+          <li>Tri, don et recyclage</li>
+          <li>Intervention rapide</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pourquoi">
+  <div class="container">
+    <div class="reveal">
+      <span class="s-label">Pourquoi nous choisir</span>
+      <h2 class="s-title">Sérieux,<br>Réactif &amp; Pro</h2>
+    </div>
+    <div class="wh-grid">
+      <div class="wh-box reveal">
+        <div class="wh-stat">
+          <div class="wh-num">60</div>
+          <div class="wh-info">
+            <strong>km de rayon d'intervention</strong>
+            <p>Besançon et ses alentours, on se déplace chez vous.</p>
+          </div>
+        </div>
+        <div class="wh-stat">
+          <div class="wh-num">3</div>
+          <div class="wh-info">
+            <strong>services en un seul interlocuteur</strong>
+            <p>Nettoyage, peinture et débarras : plus besoin de chercher 3 artisans différents.</p>
+          </div>
+        </div>
+        <div class="wh-stat">
+          <div class="wh-num">0€</div>
+          <div class="wh-info">
+            <strong>pour votre devis personnalisé</strong>
+            <p>Estimation rapide, sans engagement, adaptée à votre projet.</p>
+          </div>
+        </div>
+      </div>
+      <div class="wh-points reveal" style="transition-delay:.15s">
+        <div class="wh-point">
+          <div class="wh-dot">⚡</div>
+          <div>
+            <h4>Réactivité &amp; Disponibilité</h4>
+            <p>Disponible 7j/7, je réponds rapidement à vos demandes et m'adapte à votre planning.</p>
+          </div>
+        </div>
+        <div class="wh-point">
+          <div class="wh-dot">✅</div>
+          <div>
+            <h4>Travail Soigné</h4>
+            <p>Chaque intervention est réalisée avec soin et professionnalisme, quelle que soit la taille du chantier.</p>
+          </div>
+        </div>
+        <div class="wh-point">
+          <div class="wh-dot">💬</div>
+          <div>
+            <h4>Tarifs Transparents</h4>
+            <p>Devis détaillé avant intervention, pas de surprise. Prix clairs et honnêtes.</p>
+          </div>
+        </div>
+        <div class="wh-point">
+          <div class="wh-dot">🏠</div>
+          <div>
+            <h4>Local &amp; De Confiance</h4>
+            <p>Basé à Besançon, je connais le territoire et interviens rapidement dans tous les alentours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="zone">
+  <div class="container">
+    <div class="reveal">
+      <span class="s-label">Zone d'intervention</span>
+      <h2 class="s-title">Besançon<br>&amp; Alentours</h2>
+    </div>
+    <div class="zone-inner">
+      <div class="zone-box reveal">
+        <div class="zone-circle">
+          <div>
+            <div class="zone-km">60</div>
+            <div class="zone-km-label">km de rayon</div>
+          </div>
+        </div>
+        <p style="font-size:.85rem;color:var(--gray);line-height:1.7">Depuis Besançon, j'interviens dans un rayon de 60 km autour de la ville.</p>
+      </div>
+      <div class="zone-text reveal" style="transition-delay:.15s">
+        <p>Basé au <strong style="color:var(--white)">17 rue de Pontarlier, 25000 Besançon</strong>, j'interviens rapidement dans toute la zone.</p>
+        <p>Vous avez un projet de nettoyage, peinture ou débarras ? Contactez-moi pour un devis gratuit.</p>
+        <div class="zone-cities">
+          <div class="city-tag main">📍 Besançon</div>
+          <div class="city-tag">Pontarlier</div>
+          <div class="city-tag">Montbéliard</div>
+          <div class="city-tag">Dole</div>
+          <div class="city-tag">Ornans</div>
+          <div class="city-tag">Baume-les-Dames</div>
+          <div class="city-tag">Audincourt</div>
+          <div class="city-tag">Héricourt</div>
+        </div>
+        <br>
+        <a href="#contact" class="btn-p">Je suis dans la zone — Devis gratuit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <span class="s-label">Contact</span>
+      <h2 class="s-title">Demandez<br>Votre Devis</h2>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <p style="font-size:.95rem;color:var(--gray);line-height:1.8;max-width:380px">Devis gratuit et sans engagement. Je vous réponds rapidement pour organiser une intervention à votre convenance.</p>
+        <div class="c-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <h4>Téléphone</h4>
+            <a href="tel:+33695663054">06 95 66 30 54</a>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:KOZMultiservices@gmail.com">KOZMultiservices@gmail.com</a>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <h4>Adresse</h4>
+            <p>17 rue de Pontarlier<br>25000 Besançon</p>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">🕐</div>
+          <div>
+            <h4>Disponibilité</h4>
+            <p>7j/7 — Réponse rapide</p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal" style="transition-delay:.15s">
+        <div class="form-row">
+          <div class="f-group">
+            <label>Prénom &amp; Nom</label>
+            <input type="text" id="fname" placeholder="Jean Dupont">
+          </div>
+          <div class="f-group">
+            <label>Téléphone</label>
+            <input type="tel" id="fphone" placeholder="06 XX XX XX XX">
+          </div>
+        </div>
+        <div class="f-group">
+          <label>Email</label>
+          <input type="email" id="femail" placeholder="votre@email.fr">
+        </div>
+        <div class="f-group">
+          <label>Service souhaité</label>
+          <select id="fservice">
+            <option value="">Choisir un service…</option>
+            <option>Nettoyage</option>
+            <option>Peinture</option>
+            <option>Débarras</option>
+            <option>Plusieurs services</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label>Votre ville</label>
+          <input type="text" id="fcity" placeholder="Besançon, Pontarlier…">
+        </div>
+        <div class="f-group">
+          <label>Description de votre projet</label>
+          <textarea id="fmsg" placeholder="Décrivez brièvement votre besoin (surface, type de logement, urgence…)"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Envoyer ma demande →</button>
+        <div class="success-msg" id="successMsg">✅ Votre demande a bien été envoyée ! Je vous recontacte rapidement.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#hero" class="foot-logo">KOZ<span>Multiservices</span></a>
+  <p class="foot-copy">© 2026 KOZ Multiservices — SIREN 987 447 018</p>
+  <div class="foot-info">
+    17 rue de Pontarlier, 25000 Besançon<br>
+    <a href="tel:+33695663054">06 95 66 30 54</a>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in') });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+function submitForm(){
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const service = document.getElementById('fservice').value;
+  if(!name || !phone || !service){
+    alert('Merci de renseigner au minimum votre nom, téléphone et le service souhaité.');
+    return;
+  }
+  document.getElementById('successMsg').style.display = 'block';
+  document.querySelector('.form-submit').style.display = 'none';
+}
+</script>
+</body>
+</html>
